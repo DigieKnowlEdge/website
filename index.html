@@ -128,7 +128,9 @@ for(const k of Object.keys(R))$(k).addEventListener('click',()=>{log.replaceChil
 const upd=()=>{const c=document.querySelector('input[name=cls]:checked').value,v=i=>$(i).value.trim();
 let m='REGISTER: '+c;if(v('nm'))m+='\nName: '+v('nm');if(v('wk'))m+='\nWork: '+v('wk');if(v('gl'))m+='\nGoal: '+v('gl');
 $('go').href='https://wa.me/917842928820?text='+encodeURIComponent(m)};
-document.addEventListener('input',upd);document.addEventListener('change',upd);upd();
+document.addEventListener('input',upd);document.addEventListener('change',upd);
+const pick=()=>{const e=$(location.hash.slice(1));if(e&&e.name==='cls'){e.checked=true;$('register').scrollIntoView()}upd()};
+addEventListener('hashchange',pick);pick();
 }
 </script>
 </body>
